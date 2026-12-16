@@ -1,0 +1,15 @@
+## Best Time to Buy and Sell Stock
+
+**Memory trick:** Buy low is just the minimum so far; sell high is
+today minus that minimum. You never need to look ahead — the best
+buy is always in the past.
+
+**Why people forget:** They try two pointers moving both ends, or
+nested loops. But since you must buy before selling, one pass
+tracking the minimum is enough.
+
+**Brute force:** Check every buy/sell combination with two loops
+(one for buying, one for selling), store max_profit. O(n²) time.
+
+**Optimized:** One pass tracking min_price and max_profit.
+O(n) time, O(1) space.
