@@ -1,15 +1,22 @@
-## Best Time to Buy and Sell Stock
+1. Best Time to Buy and Sell Stock
+Memory trick: Buy low is just the minimum so far; sell high is today minus that minimum. You never need to look ahead — the best buy is always in the past.
+Why I forget it: I try two pointers moving both ends, or nested loops. But buy must be before sell, so one pass tracking the minimum is enough.
+Brute force: Every buy day paired with every sell day after it — two loops, O(n²). Mention it, don't code it.
+Optimized: One pass tracking min_price and max_profit. O(n) time, O(1) space — in all cases, not just best case.
+Interview one-liner: "Brute force is O(n²) checking all pairs. Instead, I'll track the minimum price so far in one pass — O(n)."
 
-**Memory trick:** Buy low is just the minimum so far; sell high is
-today minus that minimum. You never need to look ahead — the best
-buy is always in the past.
+2. Longest Repeating Character Replacement (LC 424)
+In my words: Same as any sliding window question — start and end. Window gets invalid if window length - max_freq > k, so move start to the right till the window gets valid again.
+Memory trick: Window minus majority = replacements. If replacements > k, shrink.
+Why it's tricky: max_freq doesn't need to decrease when shrinking. A stale, too-high max_freq can only make an invalid window look valid at a length already achieved, so max_len never gets inflated. Decreasing/recomputing it also gives the same answer, just slightly slower — use whichever version I can defend.
+Brute force: Every substring, maintain freq + max_freq as I extend, check length - max_freq <= k. O(n²).
+Optimized: One window, both pointers only move forward. O(n) time, O(1) space (26 letters).
+Interview one-liner: "Brute force checks all substrings in O(n²). Sliding window keeps one window, shrinking when replacements exceed k — O(n)."
 
-**Why people forget:** They try two pointers moving both ends, or
-nested loops. But since you must buy before selling, one pass
-tracking the minimum is enough.
-
-**Brute force:** Check every buy/sell combination with two loops
-(one for buying, one for selling), store max_profit. O(n²) time.
-
-**Optimized:** One pass tracking min_price and max_profit.
-O(n) time, O(1) space.
+3. Longest Substring Without Repeating Characters (LC 3)
+Invalid condition: Window contains a duplicate character.
+Memory trick: Duplicate enters → shrink until the old copy leaves.
+Why it's tricky: It's the same while duplicate in seen: remove left logic as the distinct-subarray problem — just record length instead of sum, and no fixed k.
+Brute force: Every substring, extend until a duplicate, then break. O(n²).
+Optimized: Both pointers only move forward; each character enters and leaves the set once. O(n) time, O(min(n, alphabet)) space.
+Interview one-liner: "Brute force checks all substrings in O(n²). With sliding window, both pointers only move forward, so O(n)."
