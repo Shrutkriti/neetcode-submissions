@@ -1,0 +1,39 @@
+Minimum Window Substring — What I Missed (Dec 22 redo)
+Memory trick
+Expand until satisfied, shrink while satisfied.
+Core structure (I remembered this ✓)
+t_map = Counter(t), window = {} hashmaps
+distinct_needed = len(t_map) — distinct chars in t
+start = 0, loop end over s
+If ch in t_map and window count == t_map count → satisfied += 1
+What I missed / got confused
+1. Add to window FIRST, then check satisfied
+Wrong order: checking window[ch] == t_map[ch] before incrementing.
+Count is one less at check time, never matches. Also KeyError if ch not in window yet.
+Line: add first, then check.
+2. Shrink is a WHILE inside the for loop
+Not an if after the loop. While distinct_satisfied == distinct_needed:
+record if shortest → remove s[start] → start += 1 → maybe satisfied -= 1.
+3. Missing satisfied decrement on shrink
+When removed left_ch is in t_map and window[left_ch] < t_map[left_ch],
+satisfied -= 1. Without it, while loop never exits.
+left_ch in t_map: is it a character t needs? (O, D → No, skip)
+window[left_ch] < t_map[left_ch]: after removal, fewer copies than needed?
+Both true → character no longer satisfied → satisfied -= 1 → stop shrinking.
+Symmetry: expand count reaches requirement (==) → +1;
+shrink count falls below requirement (<) → -1.
+Line: remove left; if needed char dropped below requirement, satisfied goes down.
+4. Extra characters in window are harmless
+Window counts every character (even 'z' far before valid substring),
+but satisfied only counts chars in t_map. Extra chars get removed
+from left during shrink. If t = "ABz", then z IS needed — t_map decides.
+5. distinct_needed calculation
+distinct_needed = len(Counter(t)). t="AABC" → {A:2,B:1,C:1} → 3.
+Duplicates handled inside count comparison, distinct counts characters not copies.
+6. Print logs: missing print = not a new minimum
+print(substr_formed) inside if len < min_len only prints on new record.
+Example s="OUZODYXAZV", t="XYZ": second shrink removed O, D silently
+(window not yet shorter), then "YXAZ" printed as new minimum.
+substr_formed holds best-so-far, not current window — repeats in logs are expected.
+7. Naming
+max_len → min_len (finding minimum). Return "" not " ".
