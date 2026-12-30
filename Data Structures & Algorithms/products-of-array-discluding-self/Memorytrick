@@ -1,0 +1,53 @@
+Product of Array Except Self
+Memory trick: Left of me × right of me. Store first, then multiply yourself in.
+Brute force
+For each i, multiply all j != i. Two loops, product = 1 resets inside outer loop, if j != i is the skip. O(n²).
+My idea (prefix/suffix)
+For index i: (everything left of i) × (everything right of i).
+Precompute left products and right products once instead of remultiplying.
+Single array version
+First pass left→right: result[i] = product of everything left of me.
+Second pass right→left: multiply result[i] by product of everything right of me.
+def product_except_self(nums):
+    n = len(nums)
+    result = [1] * n
+    left_product = 1
+    for i in range(n):
+        result[i] = left_product      # store first
+        left_product *= nums[i]       # then multiply yourself in
+    right_product = 1
+    for i in range(n - 1, -1, -1):
+        result[i] *= right_product    # store first
+        right_product *= nums[i]      # then multiply yourself in
+    return result
+Trace [1,2,3,4]: after left pass result=[1,1,2,6], after right pass [24,12,8,6].
+Dry run [1,2,4,6]
+Pass 1 — left to right (prefix). Start left_product=1, result=[1,1,1,1]
+i=0: assign result[0]=1 (nothing left of it, prefix=1) → result [1,1,1,1]. Update left_product=1×1=1
+i=1: assign result[1]=1 → result [1,1,1,1]. Update left_product=1×2=2
+i=2: assign result[2]=2 → result [1,1,2,1]. Update left_product=2×4=8
+i=3: assign result[3]=8 → result [1,1,2,8]. Update left_product=8×6=48 (not used)
+Pass 2 — right to left (postfix). Start right_product=1, result=[1,1,2,8]
+i=3: result[3]=8×1=8 → result [1,1,2,8]. Update right_product=1×6=6
+i=2: result[2]=2×6=12 → result [1,1,12,8]. Update right_product=6×4=24
+i=1: result[1]=1×24=24 → result [1,24,12,8]. Update right_product=24×2=48
+i=0: result[0]=1×48=48 → result [48,24,12,8]. Update right_product=48×1=48 (not used)
+Final: [48,24,12,8]. Rhythm: assign first, update after — result[i] never includes nums[i].
+What I can forget
+Store the running product into result BEFORE including nums[i], in both passes.
+Start running products at 1, not 0.
+No division allowed — zeros break division anyway.
+O(n) time, O(1) extra space (result doesn't count).
+
+
+interview explaination
+
+Brute force is O(n²): for each index, multiply everything else. Division would be O(n) but it's not allowed and breaks with zeros.
+
+Observation: answer for i is product of everything left of i times product of everything right of i.
+
+So first pass left to right, I store prefix product in result — store before including nums[i], so result[i] is only left side. Second pass right to left, I multiply by suffix product, again before including nums[i].
+
+O(n) time, O(1) extra space since result doesn't count. Zeros work naturally."
+
+Then code while talking: "left_product starts 1, empty product..."
